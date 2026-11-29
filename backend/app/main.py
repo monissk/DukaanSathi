@@ -3,7 +3,7 @@ from fastapi import FastAPI, Depends, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from sqlalchemy import func
-from .database import Base, engine, get_db, SessionLocal
+from .database import Base, engine, get_db
 from .models import Customer, Transaction
 from .schemas import VoiceText, ConfirmTransaction
 from .logic import parse_command, customer_balance, find_customer
@@ -13,21 +13,6 @@ from datetime import datetime, date, timedelta
 Base.metadata.create_all(bind=engine)
 app = FastAPI(title="DukaanSathi API", version="1.0.0")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
-
-# Add sample data only on the first run so the demo has a customer to query.
-def seed_demo_data():
-    db = SessionLocal()
-    try:
-        if db.query(Customer).count() == 0:
-            ramesh = Customer(name="रमेश")
-            db.add(ramesh)
-            db.flush()
-            db.add(Transaction(kind="credit", amount=700, description="Opening demo balance", customer_id=ramesh.id))
-            db.add(Customer(name="सुरेश"))
-            db.commit()
-    finally:
-        db.close()
-seed_demo_data()
 
 @app.get("/api/health")
 def health():
