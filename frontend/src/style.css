@@ -1333,3 +1333,33 @@ html {
     display: none;
   }
 }
+
+
+/* Keep mobile header visible while scrolling */
+@media (max-width: 720px) {
+  .sidebar {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: auto;
+    width: 100%;
+    height: auto;
+    min-height: 68px;
+    z-index: 1000;
+    padding: 13px 16px;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Allow the expanded menu to scroll if needed */
+  .sidebar.mobile-open {
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+
+  /* Keep page content below the fixed header */
+  .main-content {
+    margin: 0;
+    padding: 95px 14px 20px !important;
+  }
+}
