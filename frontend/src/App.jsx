@@ -3,7 +3,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Mic, MicOff, Store, LayoutDashboard, Users, ReceiptText,
   Wallet, TrendingUp, TrendingDown, Volume2, Send, Check,
-  X, RefreshCw, CircleHelp, Pencil, Search, ArrowLeft
+  X, RefreshCw, CircleHelp, Pencil, Search, ArrowLeft, Menu
 } from 'lucide-react';
 
 const API = import.meta.env.VITE_API_URL || '';
@@ -35,6 +35,7 @@ export default function App() {
   const [analyticsPeriod, setAnalyticsPeriod] = useState('week');
   const [analyticsLoading, setAnalyticsLoading] = useState(false);
   const [activePage, setActivePage] = useState('dashboard');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [message, setMessage] = useState(
     'नमस्कार! मी दुकानदाराचा डिजिटल मदतनीस आहे. तुम्ही मराठीत बोलू शकता.'
@@ -51,6 +52,7 @@ export default function App() {
     event.preventDefault();
 
     setActivePage(sectionId);
+    setMobileMenuOpen(false);
 
     document.getElementById(sectionId)?.scrollIntoView({
       behavior: 'smooth',
@@ -464,7 +466,7 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <aside className="sidebar">
+      <aside className={`sidebar ${mobileMenuOpen ? 'mobile-open' : ''}`}>
         <div className="brand">
           <div className="brand-icon">
             <Store size={23} />
@@ -474,6 +476,14 @@ export default function App() {
             <strong>DukaanSathi</strong>
             <small>तुमचा डिजिटल हिशोबनीस</small>
           </div>
+          <button
+            className="mobile-menu-toggle"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
         </div>
 
 
