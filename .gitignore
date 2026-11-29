@@ -1,7 +1,17 @@
+# Python virtual environments
+venv/
+.venv/
+backend/venv/
+backend/.venv/
+
+# Python generated files
 __pycache__/
 *.py[cod]
+
+# Local databases and secrets
 *.db
 .env
+
+# Frontend
 node_modules/
 dist/
-.DS_Store
