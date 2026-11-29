@@ -6,7 +6,7 @@ import {
   X, RefreshCw, CircleHelp, Pencil, Search, ArrowLeft
 } from 'lucide-react';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const API = import.meta.env.VITE_API_URL || '';
 
 const money = (value) =>
   new Intl.NumberFormat('en-IN', {
