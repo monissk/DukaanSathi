@@ -58,6 +58,45 @@ export default function App() {
     });
   };
 
+
+  // Automatically update the sidebar menu while scrolling.
+  useEffect(() => {
+    const sectionIds = [
+      'dashboard',
+      'business-insights',
+      'transactions',
+      'customers'
+    ];
+
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleSections = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (a, b) => b.intersectionRatio - a.intersectionRatio
+          );
+
+        if (visibleSections.length > 0) {
+          setActivePage(visibleSections[0].target.id);
+        }
+      },
+      {
+        root: null,
+        rootMargin: '-15% 0px -65% 0px',
+        threshold: [0, 0.1, 0.25, 0.5, 0.75, 1]
+      }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    return () => observer.disconnect();
+  }, []);
+
+
   // Load dashboard, customer and transaction information.
   const loadData = useCallback(async () => {
     try {
