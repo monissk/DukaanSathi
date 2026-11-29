@@ -1363,3 +1363,15 @@ html {
     padding: 95px 14px 20px !important;
   }
 }
+
+
+/* Prevent section headings from hiding behind the fixed mobile header */
+@media (max-width: 720px) {
+
+  #dashboard,
+  #business-insights,
+  #transactions,
+  #customers {
+    scroll-margin-top: 100px;
+  }
+}
