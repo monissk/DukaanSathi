@@ -3,13 +3,21 @@
 A beginner-friendly prototype for kirana shop owners. It supports voice/text commands, transaction confirmation, customer credit balances, and a simple business dashboard.
 
 ## Features
-- Marathi-first browser speech recognition (`mr-IN`) where supported.
-- Text fallback for Wispr Flow dictation and unsupported browsers.
-- FastAPI backend and SQLite persistence.
-- Sales, expenses, customer credit and customer payments.
-- Confirmation before saving a financial transaction.
-- Dashboard, customer list and recent transactions.
-- Starts without paid API keys or a `.env` file.
+
+- Marathi-first voice assistant (`mr-IN`).
+- Voice and text-based transaction entry.
+- Marathi speech recognition where supported.
+- Wispr Flow dictation support through text input.
+- Editable transaction confirmation before saving.
+- Sales, expenses, customer credit and payment tracking.
+- Automatic customer matching to prevent duplicate customers.
+- Transaction reversal functionality.
+- Customer outstanding balance management.
+- Business Insights dashboard with daily, weekly and monthly analytics.
+- Recent transaction history.
+- FastAPI backend and SQLite database.
+- Persistent data storage using Docker volumes.
+- No paid API keys required for the basic prototype.
 
 ## Run with Docker Compose (recommended)
 1. Install Docker Desktop and start it.

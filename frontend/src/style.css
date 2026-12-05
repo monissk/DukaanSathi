@@ -1375,3 +1375,141 @@ html {
     scroll-margin-top: 80px;
   }
 }
+
+
+/* =====================================
+   MOBILE FONT SIZE IMPROVEMENTS
+===================================== */
+
+@media (max-width: 720px) {
+
+  body {
+    font-size: 16px;
+  }
+
+  /* Main headings */
+  .topbar h1 {
+    font-size: 26px;
+  }
+
+  .voice-heading h2 {
+    font-size: 23px;
+  }
+
+  .panel-heading h3 {
+    font-size: 18px;
+  }
+
+  /* General text */
+  .eyebrow {
+    font-size: 12px;
+  }
+
+  .date-chip {
+    font-size: 13px;
+  }
+
+  .brand strong {
+    font-size: 20px;
+  }
+
+  .brand small {
+    font-size: 13px;
+  }
+
+  /* Dashboard cards */
+  .stat-card span {
+    font-size: 14px;
+  }
+
+  .stat-card > strong {
+    font-size: 22px;
+  }
+
+  .stat-card small {
+    font-size: 12px;
+  }
+
+  /* Transaction and customer details */
+  .transaction-info strong,
+  .customer-info strong {
+    font-size: 14px;
+  }
+
+  .transaction-info small,
+  .customer-info small {
+    font-size: 12px;
+  }
+
+  .transaction-row > strong,
+  .customer-row > strong {
+    font-size: 14px;
+  }
+
+  /* Voice assistant */
+  .assistant-reply {
+    font-size: 15px;
+  }
+
+  .text-fallback input {
+    font-size: 16px;
+  }
+
+  .voice-hint {
+    font-size: 13px;
+  }
+
+  /* Forms and buttons */
+  .draft-heading strong {
+    font-size: 16px;
+  }
+
+  .draft-heading p {
+    font-size: 14px;
+  }
+
+  .draft-form label {
+    font-size: 14px;
+  }
+
+  .draft-form input,
+  .draft-form select {
+    font-size: 16px;
+    min-height: 48px;
+  }
+
+  .confirm-actions button {
+    font-size: 14px;
+    min-height: 46px;
+  }
+
+  .draft-summary span {
+    font-size: 14px;
+  }
+
+  .draft-summary strong {
+    font-size: 20px;
+  }
+
+  /* Search and empty states */
+  .customer-search input {
+    font-size: 16px;
+  }
+
+  .empty-state {
+    font-size: 15px;
+  }
+
+  .footer {
+    font-size: 12px;
+  }
+
+  .error-banner {
+    font-size: 14px;
+  }
+
+  .reverse-button {
+    font-size: 14px;
+    min-height: 38px;
+  }
+}
